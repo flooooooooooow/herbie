@@ -45,6 +45,7 @@ src/
   devices.flow       Temperature-dependent conduction drops, junction thermal RC
   fluids.flow        Incompressible pipe/orifice/pump, NTU HX, cooling loop
   calibrate.flow     Train/val split, MAD outliers, affine fit, holdout RMSE
+  relief.flow        Direct-acting relief valve, spool dynamics, protected volume
   graph.flow         Typed block graph, schedule, loop/rate checks, round-trip
   control.flow       Bounded-output PID
 tests/
