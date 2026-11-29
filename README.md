@@ -81,6 +81,7 @@ flow run tests/deadtime.flow
 flow run tests/engine_battery.flow
 flow run tests/bldc_six_step.flow
 flow run tests/circuit_network.flow
+flow run tests/contactor.flow
 flow run examples/quarter_car_demo.flow
 flow run tests/device_temp.flow
 flow run examples/manufacturing_demo.flow
