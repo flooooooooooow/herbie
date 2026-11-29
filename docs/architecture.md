@@ -44,6 +44,7 @@ src/
   thermal.flow       Lumped temperature evolution
   devices.flow       Temperature-dependent conduction drops, junction thermal RC
   fluids.flow        Incompressible pipe/orifice/pump, NTU HX, cooling loop
+  valves.flow        Valve opening maps, actuator, liquid cavitation and choked-flow envelope
   calibrate.flow     Train/val split, MAD outliers, affine fit, holdout RMSE
   relief.flow        Direct-acting relief valve, spool dynamics, protected volume
   graph.flow         Typed block graph, schedule, loop/rate checks, round-trip
