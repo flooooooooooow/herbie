@@ -75,6 +75,7 @@ See [linear circuit transients](docs/circuit-transients.md) for the API, equatio
 ```sh
 flow run tests/engineering_smoke.flow
 flow run tests/vehicle_energy.flow
+flow run tests/hydraulic_cylinder.flow
 flow run tests/truss_uncertainty.flow
 flow run tests/electromechanics.flow
 flow run tests/deadtime.flow
