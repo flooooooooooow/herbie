@@ -115,8 +115,10 @@ Compressible flow, cavitation, valve maps, hydraulic actuators and DAE fluid net
 - Control/PWM/plant timebase gate: control must update on carrier boundaries (integer carrier/control ratio) and the plant must resolve the carrier with an integer m ≥ 20 steps per period
 - Locked rotor driven through the switched bridge settles to the ohmic vd/R, vq/R currents within (4/3·Vdc/m)/R, with non-zero per-period ripple below 2/3·Vdc/(Lq·f_carrier)
 - FOC at 10 kHz synchronised to a 10 kHz carrier with a 2 MHz plant and a spinning rotor: switched mean currents agree with the averaged-inverter run within 1 A
+- The dead-time leg with zero dead time and ideal devices reproduces the carrier compare at every sub-step (41 duties × 100 sub-steps, both current signs)
+- A three-leg SVPWM bridge with 4 of 200 sub-steps of dead time: over each of 12 reference angles the period-average phase-voltage error against the ideal bridge is the star transform of (−sign i)·(D/N)·Vdc per leg, within 1e-9 V
 
-Dead time, device voltage drops, conduction/switching loss maps, DC-link ripple, BLDC six-step, induction machines, observers and thermal saturation remain open under [#12](https://github.com/flooooooooooow/herbie/issues/12).
+Conduction/switching loss maps, DC-link ripple, BLDC six-step, induction machines, observers and thermal saturation remain open under [#12](https://github.com/flooooooooooow/herbie/issues/12).
 
 ## Battery pack / BMS / thermal (issue #14)
 
@@ -142,7 +144,7 @@ Turbo, crank-angle combustion and ECU faults remain open under [#13](https://git
 
 ## Inverter dead time and device drops (issue #12)
 
-`tests/deadtime.flow` checks the two-level leg model in `herbie.deadtime`:
+`tests/deadtime.flow` checks the two-level leg model, which lives in `herbie.pwm` and is imported here through the `herbie.deadtime` re-export:
 
 - The classic dead-time error td·f·Vdc: 400 V, 10 kHz and 2 μs give 192 V and 208 V average pole voltage at 50 % duty for positive and negative current, with no error at 0 % or 100 % duty
 - Switch (V0 + r·|i|) and diode (Vf0 + rf·|i|) drops in the period average for both current signs
@@ -150,7 +152,17 @@ Turbo, crank-angle combustion and ECU faults remain open under [#13](https://git
 - Duty compensation inverts the average model exactly across 10 % to 90 % duty and ±20/±80 A, and clamps to [τ, 1 − τ]; uncompensated error always opposes the current
 - Star-load phase voltages remove the common mode; dead time of half a period or more is rejected
 
-Zero-current clamping, temperature-dependent device drops, switching losses and coupling to the switched SVPWM bridge remain open.
+The coupling to the switched SVPWM bridge is checked in `tests/switching_pwm.flow`.
+
+`tests/deadtime_clamping.flow` checks zero-current clamping of the same leg driving an R-L load into a back-EMF e (`legRlStep`, `deadTimeSteadyStateCurrent`):
+
+- A diode freewheeling to zero inside one sub-step: the zero time matches the analytic tc·ln((i0 − i∞)/(−i∞)), and the mean pole voltage and current match 2 000 000 explicit Euler steps of the same circuit
+- The flux identity L·Δi = ∫(pole − e − R·i) dt holds to 1e-12 over 60 combinations of gate state, current sign and EMF, and the lossless case ramps to zero after exactly 10 μs and then holds the pole at e
+- Clamp rule at zero current: with no path able to drive current away from zero the current stays at 0 and the pole floats to e; an on gate whose switch threshold is above the drive leaves it at 0 as well; shoot-through is rejected
+- With a very large inductance the integrator reproduces the constant-current switched model at every sub-step (3 duties, both current signs)
+- Steady state at 400 V, 10 kHz, 2 μs dead time, R = 1 Ω, L = 0.5 H across 11 EMFs from 160 V to 240 V: the switched mean current matches the large-inductance solution within 0.05 A. The zero-current band is [191.104, 208.896] V from the period model. Inside it the predicted current is 0, and at the four off-centre points the current rests at zero for part of every period. Outside it there is no clamping, and the affine solution is checked by hand at 180 V.
+
+Temperature-dependent device drops and switching losses remain open.
 
 ## Driveline kernels (issue #15)
 
