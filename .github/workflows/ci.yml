@@ -37,6 +37,8 @@ jobs:
         run: flow run tests/deadtime.flow
       - name: Check engine map and battery physics
         run: flow run tests/engine_battery.flow
+      - name: Verify BLDC six-step commutation
+        run: flow run tests/bldc_six_step.flow
       - name: Check DC nodal circuit solver
         run: flow run tests/circuit_network.flow
       - name: Run electric-drive demonstration
