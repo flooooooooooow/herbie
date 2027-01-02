@@ -61,7 +61,7 @@ export function manifoldStep(
         return ManifoldState { pressure: 0.0 / 0.0 }
     }
     let dp: f64 = (p.gasConstant * p.temperature / p.volume) * (massFlowIn - massFlowOut) * dt
-    let next: f64 = s.pressure + dp
+    let mut next: f64 = s.pressure + dp
     if next < 0.0 {
         next = 0.0
     }
