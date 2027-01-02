@@ -215,7 +215,7 @@ function testDiodeSwitchNetlist() -> i32 {
     if netlistElementCount() != 5 or not netlistHasNonlinear() {
         return 37
     }
-    let foundS: bool = false
+    let mut foundS: bool = false
     for i in 0 to netlistElementCount() {
         if netlistElement(i).kind == NL_KIND_S {
             foundS = true

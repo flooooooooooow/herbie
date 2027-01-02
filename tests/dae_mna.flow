@@ -75,7 +75,7 @@ function testRcBeAnalytic() -> i32 {
         if not daeStep(n, 1.0e-12) { return 8 }
         let t: f64 = time
         let exact: f64 = 1.0 - exp(0.0 - t / tau)
-        let err: f64 = abs(daeNodeVoltage(n, 1) - exact)
+        let err: f64 = fabs(daeNodeVoltage(n, 1) - exact)
         if err > worst { worst = err }
     }
     if worst > 5.0e-3 { return 9 }
@@ -125,7 +125,7 @@ function testRlBeAnalytic() -> i32 {
     for k in 0 to 500 {
         if not daeStep(n, 1.0e-12) { return 26 }
         let exactI: f64 = (1.0 / 100.0) * (1.0 - exp(0.0 - time / tau))
-        let err: f64 = abs(daeBranchCurrent(n, L) - exactI)
+        let err: f64 = fabs(daeBranchCurrent(n, L) - exactI)
         if err > worst { worst = err }
     }
     if worst > 5.0e-5 { return 27 }
@@ -173,7 +173,7 @@ function testRlcStep() -> i32 {
         if not daeStep(n, 1.0e-12) { return 36 }
         let t: f64 = time
         let exact: f64 = 1.0 - exp(0.0 - a * t) * (cos(wd * t) + (a / wd) * sin(wd * t))
-        let err: f64 = abs(daeNodeVoltage(n, 2) - exact)
+        let err: f64 = fabs(daeNodeVoltage(n, 2) - exact)
         if err > worst { worst = err }
     }
     if worst > 2.0e-2 { return 37 }
@@ -217,10 +217,10 @@ function testLcOscillator() -> i32 {
         if not daeStep(n, 1.0e-12) { return 45 }
     }
     let e1: f64 = daeStoredEnergy(n)
-    if abs(e1 - e0) / e0 > 1.0e-3 { return 46 }
+    if fabs(e1 - e0) / e0 > 1.0e-3 { return 46 }
     # Voltage should have crossed near zero at quarter-period scale.
     let v: f64 = daeNodeVoltage(n, 0)
-    if abs(v) > 1.5 { return 47 }
+    if fabs(v) > 1.5 { return 47 }
     return 0
 }
 

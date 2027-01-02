@@ -218,7 +218,7 @@ export function mcSummarize(
         }
     }
     let mean: f64 = sum / (count as f64)
-    let variance: f64 = sumSq / (count as f64) - mean * mean
+    let mut variance: f64 = sumSq / (count as f64) - mean * mean
     if variance < 0.0 {
         if variance > -1.0e-18 {
             variance = 0.0

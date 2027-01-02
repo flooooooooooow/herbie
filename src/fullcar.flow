@@ -85,12 +85,12 @@ export function fullCarCornerForces(
         compression[i] = q - body
         springForce[i] = p.spring[i] * compression[i] + p.damper[i] * (v - bodyVel)
         let rawTire: f64 = -p.tireStiffness[i] * (q - roadHeight[i]) - p.tireDamping[i] * (v - roadVel[i])
-        let axleShare: f64 = 0.45
+        let mut axleShare: f64 = 0.45
         if i < 2 {
             axleShare = 0.55
         }
         let staticLoad: f64 = p.totalMass * p.gravity * axleShare / 2.0
-        let contact: f64 = staticLoad + rawTire
+        let mut contact: f64 = staticLoad + rawTire
         if contact < 0.0 {
             contact = 0.0
         }
@@ -208,14 +208,14 @@ export function fullCarRideEnergy(p: FullCarRideParameters, y: ptr<f64>) -> f64 
         compression[i] = relative
         let q: f64 = y[6 + 2 * i]
         let v: f64 = y[7 + 2 * i]
-        let axleShare: f64 = 0.45
+        let mut axleShare: f64 = 0.45
         if i < 2 {
             axleShare = 0.55
         }
         let preload: f64 = p.totalMass * p.gravity * axleShare / 2.0
         let tireK: f64 = p.tireStiffness[i]
         let detachment: f64 = preload / tireK
-        let tyrePotential: f64 = 0.5 * tireK * q * q
+        let mut tyrePotential: f64 = 0.5 * tireK * q * q
         if q > detachment {
             tyrePotential = preload * q - 0.5 * preload * preload / tireK
         }
